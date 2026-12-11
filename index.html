@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Field Notes — thoughtful writing on work, life, and the space between.">
+  <title>Field Notes — A thoughtful blog</title>
+  <style>
+    :root {
+      --ink: #19332f;
+      --muted: #71807a;
+      --paper: #f7f5ef;
+      --card: #fffdf8;
+      --accent: #e47750;
+      --accent-soft: #f4c7a9;
+      --line: #dfe2d9;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+    .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+    header { padding: 28px 0 22px; border-bottom: 1px solid var(--line); }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.04em; font-size: 1.1rem; }
+    .brand-mark { width: 27px; height: 27px; display: grid; place-items: center; background: var(--accent); color: #fff; border-radius: 50%; font-family: var(--serif); font-size: 1.15rem; }
+    .nav-links { display: flex; gap: 28px; color: var(--muted); font-size: .88rem; }
+    .nav-links a:hover { color: var(--ink); }
+    .subscribe { padding: 10px 17px; border: 1px solid var(--ink); border-radius: 999px; font-size: .82rem; font-weight: 700; }
+    .subscribe:hover { background: var(--ink); color: var(--paper); }
+
+    .hero { padding: 86px 0 76px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: end; gap: 80px; }
+    .eyebrow { color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 650px; margin: 18px 0 20px; font: 500 clamp(3.4rem, 8vw, 6.7rem)/.9 var(--serif); letter-spacing: -.065em; }
+    .hero-copy { max-width: 370px; padding-bottom: 6px; color: var(--muted); font: 1.08rem/1.65 var(--serif); }
+    .hero-copy p { margin: 0 0 22px; }
+    .read-link { color: var(--ink); font: 700 .86rem var(--sans); border-bottom: 1px solid var(--accent); padding-bottom: 4px; }
+
+    .section-heading { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+    .section-heading h2 { margin: 0; font: 500 1.8rem var(--serif); letter-spacing: -.04em; }
+    .section-heading a { color: var(--muted); font-size: .78rem; }
+    .posts { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 18px; padding-bottom: 82px; }
+    article { background: var(--card); border: 1px solid var(--line); min-height: 270px; padding: 25px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .2s ease, box-shadow .2s ease; }
+    article:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(25, 51, 47, .08); }
+    article.featured { background: var(--ink); color: #f7f5ef; border-color: var(--ink); min-height: 330px; }
+    .post-top { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: .72rem; }
+    .featured .post-top { color: var(--accent-soft); }
+    .tag { text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+    article h3 { max-width: 420px; margin: 22px 0 0; font: 500 clamp(1.65rem, 3vw, 2.35rem)/1.05 var(--serif); letter-spacing: -.045em; }
+    article:not(.featured) h3 { font-size: 1.75rem; }
+    .post-footer { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .76rem; }
+    .featured .post-footer { color: #bbcbc2; }
+    .arrow { color: var(--accent); font-size: 1.2rem; }
+
+    .newsletter { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; background: var(--accent-soft); padding: 50px 58px; margin-bottom: 72px; }
+    .newsletter h2 { margin: 0; font: 500 2.8rem/.95 var(--serif); letter-spacing: -.055em; }
+    .newsletter p { margin: 0; max-width: 370px; color: #765e53; font: 1rem/1.6 var(--serif); }
+    form { display: flex; gap: 9px; }
+    label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+    input { min-width: 0; flex: 1; border: 1px solid rgba(25, 51, 47, .3); background: rgba(255,255,255,.45); padding: 13px 15px; font: .86rem var(--sans); color: var(--ink); }
+    input::placeholder { color: #806f66; }
+    button { cursor: pointer; border: 0; background: var(--ink); color: #fff; padding: 0 20px; font: 700 .8rem var(--sans); }
+    button:hover { background: #2d504a; }
+
+    footer { padding: 0 0 32px; display: flex; justify-content: space-between; color: var(--muted); font-size: .75rem; }
+    footer strong { color: var(--ink); }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 32px, 560px); }
+      header { padding-top: 19px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 25px; padding: 68px 0 62px; }
+      .hero-copy { max-width: 440px; }
+      .posts { grid-template-columns: 1fr; padding-bottom: 58px; }
+      article, article.featured { min-height: 255px; }
+      .newsletter { grid-template-columns: 1fr; padding: 34px 25px; gap: 25px; margin-bottom: 55px; }
+      .newsletter h2 { font-size: 2.3rem; }
+      form { flex-direction: column; }
+      input, button { min-height: 46px; }
+      footer { gap: 12px; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="shell" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="Field Notes home"><span class="brand-mark">F</span> field notes</a>
+      <div class="nav-links"><a href="#stories">Stories</a><a href="#about">About</a><a href="#archive">Archive</a></div>
+      <a class="subscribe" href="#newsletter">Subscribe</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero shell" id="about">
+      <div><div class="eyebrow">Ideas for a more considered life</div><h1>Make room for better thinking.</h1></div>
+      <div class="hero-copy"><p>Field Notes is a small corner of the internet for curious people who care about how we work, create, and spend our days.</p><a class="read-link" href="#stories">Explore the latest stories →</a></div>
+    </section>
+
+    <section class="shell" id="stories" aria-labelledby="latest-heading">
+      <div class="section-heading"><h2 id="latest-heading">Latest stories</h2><a href="#archive">View all stories ↗</a></div>
+      <div class="posts">
+        <article class="featured"><div><div class="post-top"><span class="tag">Featured · Culture</span><span>8 min read</span></div><h3>The quiet power of doing less, but better</h3></div><div class="post-footer"><span>By Mira Chen · June 12, 2024</span><span class="arrow">↗</span></div></article>
+        <article><div><div class="post-top"><span class="tag">Work</span><span>5 min read</span></div><h3>A field guide to meaningful work</h3></div><div class="post-footer"><span>June 08, 2024</span><span class="arrow">↗</span></div></article>
+        <article><div><div class="post-top"><span class="tag">Living</span><span>4 min read</span></div><h3>Notes on building a life with texture</h3></div><div class="post-footer"><span>May 29, 2024</span><span class="arrow">↗</span></div></article>
+      </div>
+    </section>
+
+    <section class="newsletter shell" id="newsletter" aria-labelledby="newsletter-heading">
+      <div><h2 id="newsletter-heading">A little something for your inbox.</h2></div>
+      <div><p>One thoughtful note every other Sunday. No noise, no algorithms, no spam.</p><form><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" required><button type="submit">Join us</button></form></div>
+    </section>
+  </main>
+
+  <footer class="shell"><span>© 2024 <strong>Field Notes</strong></span><span>Made slowly, shared openly.</span></footer>
+</body>
+</html>
